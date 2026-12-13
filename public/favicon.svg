@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="35 32 200 200" width="32" height="32">
+  <title>Hello Res</title>
+  <style>
+    .sleeve { fill: #1d1719; }
+    @media (prefers-color-scheme: dark) {
+      .sleeve { fill: #fff0d5; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="record" x1=".15" y1="0" x2=".8" y2="1">
+      <stop stop-color="#ff9967" />
+      <stop offset=".42" stop-color="#ff5835" />
+      <stop offset="1" stop-color="#c52325" />
+    </linearGradient>
+  </defs>
+  <!-- Tighter framing and a larger spindle hole keep the mark legible at 16px. -->
+  <g transform="rotate(-13 128 128)">
+    <path fill="url(#record)" d="M46 143A83 83 0 1 1 210 130C163 100 97 106 46 143Z" />
+    <circle cx="128" cy="93" r="15" fill="#fff0d5" />
+    <path class="sleeve" d="M41 160Q124 101 215 150V191Q215 207 199 207H57Q41 207 41 191Z" />
+  </g>
+</svg>
