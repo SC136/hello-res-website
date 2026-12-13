@@ -1,0 +1,10 @@
+.vercel
+node_modules/
+.env*
+*.apk
+*.jks
+*.keystore
+*.p12
+*.dpapi
+.DS_Store
+Thumbs.db

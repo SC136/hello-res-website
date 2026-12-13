@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title> Sleeve</title><rect width="256" height="256" rx="0" fill="#FFF0D5"/><defs><linearGradient id="label" x1="0.15" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FF9967"/><stop offset="0.42" stop-color="#FF5835"/><stop offset="1" stop-color="#C52325"/></linearGradient></defs>
+    <g transform="rotate(-13 128 128)">
+      <path fill="url(#label)" fill-rule="evenodd" d="M46 143 A83 83 0 1 1 210 130 C163 100 97 106 46 143Z
+          M117 93a11 11 0 1 0 22 0a11 11 0 1 0-22 0Z"/>
+      <path fill="#1D1719" d="M41 160Q124 101 215 150V191Q215 207 199 207H57Q41 207 41 191Z"/>
+    </g></svg>

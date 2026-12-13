@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hello Res — Offline Music Player for Android</title>
+    <meta
+      name="description"
+      content="Play the music on your Android phone with full-screen album art, synced lyrics and real waveforms. Download Hello Res for free. No ads or account."
+    />
+    <meta name="theme-color" content="#faf6ed" />
+    <meta property="og:title" content="Hello Res — Your music, in full color." />
+    <meta
+      property="og:description"
+      content="A free offline music player for your Android library. Try the player and download the APK."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://hello-res-music.vercel.app/media/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hello Res playing Dusk beside a vinyl record" />
+    <link rel="canonical" href="https://hello-res-music.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="brand/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="player.js" defer></script>
+  </head>
+  <body id="top">
+    <header class="wrap">
+      <a class="brand" href="#top" aria-label="Hello Res home"
+        ><img src="brand/symbol.svg" alt="" /><img src="brand/wordmark.svg" alt="Hello Res"
+      /></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#install">How to install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="actions">
+        <a
+          class="github"
+          href="https://github.com/SC136/hello-res"
+          aria-label="Website source on GitHub"
+          title="Website source on GitHub"
+          ><svg class="icon" aria-hidden="true"><use href="icons.svg#github" /></svg
+        ></a>
+        <a
+          class="button small"
+          href="https://github.com/SC136/hello-res/releases/download/v0.6.0/Hello-Res-0.6.0-Android.apk"
+          >Download <svg class="icon" aria-hidden="true"><use href="icons.svg#download" /></svg
+        ></a>
+        <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <i></i><i></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero wrap" aria-labelledby="headline">
+        <div class="intro">
+          <p class="eyebrow">
+            <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+            >Offline music player
+          </p>
+          <h1 id="headline">Your music,<br /><em>in full color.</em></h1>
+          <p class="lead">
+            Play your own music on Android with full‑screen album art, synced lyrics, and waveforms drawn
+            from the audio.
+          </p>
+          <div class="cta">
+            <a
+              class="button primary"
+              href="https://github.com/SC136/hello-res/releases/download/v0.6.0/Hello-Res-0.6.0-Android.apk"
+              ><svg class="icon" aria-hidden="true"><use href="icons.svg#android" /></svg>Download APK</a
+            >
+            <button
+              class="qr"
+              aria-haspopup="dialog"
+              aria-label="Show download QR code"
+              title="Scan to download"
+            >
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#qr" /></svg>
+            </button>
+          </div>
+          <p class="meta">v0.6.0 <span>68.9 MB</span> Android 7.0+</p>
+        </div>
+        <div class="stage" role="group" aria-label="Interactive Hello Res player preview">
+          <div class="record" aria-hidden="true">
+            <div class="grooves"></div>
+            <div class="label">
+              <svg viewBox="0 0 150 150">
+                <defs><path id="around" d="M75 75m-57 0a57 57 0 1 1 114 0a57 57 0 1 1 -114 0" /></defs>
+                <text><textPath href="#around" startOffset="25%">HELLO RES</textPath></text>
+                <text><textPath href="#around" startOffset="75%">HELLO RES</textPath></text>
+                <circle cx="75" cy="75" r="48" />
+                <circle cx="75" cy="75" r="14" />
+                <text x="109" y="78">A</text>
+                <text x="41" y="78">33</text>
+              </svg>
+            </div>
+          </div>
+          <div class="phone">
+            <div class="screen">
+              <div class="art">
+                <img
+                  src="media/dusk.webp"
+                  fetchpriority="high"
+                  draggable="false"
+                  alt="Dusk, a sunset through an arched window"
+                />
+                <img
+                  src="media/tide.webp"
+                  fetchpriority="low"
+                  draggable="false"
+                  alt="Slow Tide, a luminous jellyfish"
+                  hidden
+                />
+                <img
+                  src="media/orbit.webp"
+                  fetchpriority="low"
+                  draggable="false"
+                  alt="Orbit, a floating chrome ring"
+                  hidden
+                />
+              </div>
+              <div class="status" aria-hidden="true">
+                <span>9:41</span>
+                <svg viewBox="0 0 55 13" fill="currentColor">
+                  <path d="M1 11V9h2v2zm4 0V7h2v4zm4 0V4h2v7zm4 0V1h2v10zM20 4q7-6 14 0l-7 8z" />
+                  <rect x="38" y="2" width="14" height="9" rx="2" />
+                  <path d="M53 4.5h1v4h-1z" />
+                </svg>
+              </div>
+              <div class="player-top">
+                <button aria-label="Show track list" data-pane="queue">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                Now playing
+                <button aria-label="Show song details" data-pane="info">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.5" />
+                  </svg>
+                </button>
+              </div>
+              <div class="controls">
+                <div class="title-row">
+                  <div>
+                    <span class="title" aria-live="polite">Dusk</span><span class="artist">Hello Res</span>
+                  </div>
+                  <button id="like" aria-label="Like this track" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#heart" /></svg>
+                  </button>
+                </div>
+                <div class="progress">
+                  <div id="bars" aria-hidden="true"></div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="52.36"
+                    value="0"
+                    step="0.01"
+                    aria-label="Seek in track"
+                  />
+                </div>
+                <div class="timing"><span id="now">0:00</span><span id="duration">0:52</span></div>
+                <div class="transport">
+                  <button id="shuffle" aria-label="Shuffle tracks" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#shuffle" /></svg>
+                  </button>
+                  <button id="previous" aria-label="Previous track">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#skip" /></svg>
+                  </button>
+                  <button id="play" aria-label="Play"><span></span><span></span></button>
+                  <button id="next" aria-label="Next track">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#skip" /></svg>
+                  </button>
+                  <button id="repeat" aria-label="Repeat track" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#repeat" /></svg>
+                  </button>
+                </div>
+                <div class="pills">
+                  <button data-pane="info">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#eq" /></svg>MP3
+                  </button>
+                  <button data-pane="lyrics">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#mic" /></svg>Lyrics
+                  </button>
+                  <button data-pane="queue">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#queue" /></svg>Queue
+                  </button>
+                </div>
+              </div>
+              <div class="overlay" hidden>
+                <div class="sheet">
+                  <button class="dismiss" aria-label="Close player panel">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#close" /></svg>
+                  </button>
+                  <div id="queue" hidden>
+                    <h3>Queue</h3>
+                    <button data-index="0"><img src="media/dusk.webp" alt="" />Dusk</button>
+                    <button data-index="1"><img src="media/tide.webp" alt="" />Slow Tide</button>
+                    <button data-index="2"><img src="media/orbit.webp" alt="" />Orbit</button>
+                  </div>
+                  <div id="info" hidden>
+                    <h3>Track info</h3>
+                    <p id="track-name"></p>
+                    <p>MP3 · 192 kbps</p>
+                    <p>44.1 kHz · Stereo</p>
+                  </div>
+                  <div id="lyrics" hidden>
+                    <h3>Instrumental</h3>
+                    <p>
+                      This demo track has no lyrics. Try synced lyrics with your own music in Hello Res.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <audio preload="none" src="media/dusk.mp3"></audio>
+            </div>
+          </div>
+          <button class="hint" aria-label="Play preview">
+            Press play
+            <svg viewBox="0 0 96 53" aria-hidden="true">
+              <path d="M3 3C10 48 58 55 90 18M89 18c-3 3-13 4-21 5m21-5c-1 6-4 14-4 21" />
+            </svg>
+          </button>
+          <span role="status" id="error"></span>
+        </div>
+      </section>
+      <ul class="perks wrap">
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#offline" /></svg>Works offline
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#ad" /></svg>No ads
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#user" /></svg>No account
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#disc" /></svg>Free to use
+        </li>
+      </ul>
+      <section class="features wrap section" id="features" aria-labelledby="feature-title">
+        <div class="feature-copy">
+          <p class="eyebrow">
+            <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+            >Features
+          </p>
+          <h2 id="feature-title">Inside <em>Hello Res.</em></h2>
+          <div class="topics">
+            <details name="feature" open>
+              <summary>
+                See the sound <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>
+              </summary>
+              <p>
+                Swipe between songs and watch the player take on each cover’s colors. Drag across the
+                waveform to find a quiet intro or a big chorus.
+              </p>
+            </details>
+            <details name="feature">
+              <summary>
+                Sing along, word by word
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>
+              </summary>
+              <p>
+                Follow timed lyrics and tap a line to jump there. Import your own LRC file or tap Find
+                lyrics to search online. Enhanced LRC adds word highlighting.
+              </p>
+            </details>
+            <details name="feature">
+              <summary>
+                Look back at your week
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>
+              </summary>
+              <p>
+                Explore listening time by week or month. Tap a day to see which songs you played. Hello Res
+                saves your listening history locally.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div class="scenes" aria-hidden="true">
+          <div class="scene albums">
+            <img src="media/tide.webp" alt="" loading="lazy" />
+            <img src="media/orbit.webp" alt="" loading="lazy" />
+            <img src="media/dusk.webp" alt="" loading="lazy" />
+          </div>
+          <div class="scene lyrics">
+            <span>Drifting out to sea</span><span>Let the tide roll in</span> <b>Underneath the moon</b
+            ><span>Every little ripple</span><span>Brings me back to you</span>
+          </div>
+          <div class="scene stats">
+            <span>This week</span><b>12h 24m</b>
+            <div class="chart">
+              <span style="--height: 42%">M</span><span style="--height: 67%">T</span
+              ><span style="--height: 33%">W</span><span style="--height: 72%">T</span
+              ><span style="--height: 55%">F</span><span style="--height: 94%">S</span
+              ><span style="--height: 64%">S</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="install" aria-labelledby="install-title">
+        <div class="section wrap">
+          <div>
+            <p class="eyebrow">
+              <span class="signal" aria-hidden="true"
+                ><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+              >How to install
+            </p>
+            <h2 id="install-title">Ready to <em>play?</em></h2>
+            <a
+              class="button primary"
+              href="https://github.com/SC136/hello-res/releases/download/v0.6.0/Hello-Res-0.6.0-Android.apk"
+              ><svg class="icon" aria-hidden="true"><use href="icons.svg#android" /></svg>Download APK</a
+            >
+            <p class="meta">v0.6.0 <span>68.9 MB</span> Android 7.0+</p>
+          </div>
+          <ol>
+            <li>
+              <h3>Download the APK</h3>
+              <p>
+                Open this page on your Android phone and tap Download APK. On a computer,
+                <button class="inline qr" aria-haspopup="dialog">show the QR code</button> and scan it with
+                your phone.
+              </p>
+            </li>
+            <li>
+              <h3>Open the file</h3>
+              <p>
+                Tap the download and choose Install. If prompted, allow installs for your browser or file
+                manager. Android 7 calls this setting Unknown sources. Turn it off again after installing.
+              </p>
+            </li>
+            <li>
+              <h3>Find your music</h3>
+              <p>
+                Open Hello Res and allow music access to find songs on your phone. You can also pick files
+                manually or start with the three built-in tracks.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="section wrap" id="faq" aria-labelledby="faq-title">
+        <div>
+          <p class="eyebrow">
+            <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+            >FAQ
+          </p>
+          <h2 id="faq-title">Good to <em>know.</em></h2>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>
+              Is Hello Res free? <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>
+            </summary>
+            <p>
+              Yes. There are no ads, subscriptions, or sign-ups. Hello Res plays audio files you already
+              have. It doesn’t include a streaming catalog.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I play FLAC files?
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>
+            </summary>
+            <p>
+              Yes. Hello Res supports FLAC, MP3, and other formats your phone can decode. Tap the format
+              under the player to see available audio details. Output quality depends on your device and
+              audio connection.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Why are some songs missing?
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>
+            </summary>
+            <p>
+              Check music access in Android settings. In Hello Res, open Library, tap + and choose Rescan
+              phone. Android may take time to index new files. Private downloads from streaming apps aren’t
+              accessible.
+            </p>
+          </details>
+          <details id="privacy">
+            <summary>
+              What leaves my phone? <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>
+            </summary>
+            <p>
+              Hello Res doesn’t upload your audio or listening stats. Playback works offline. Artist photos
+              are on by default. Opening an artist page can send the artist’s name to Deezer. You can
+              disable photos in Settings.
+            </p>
+            <p>
+              Find lyrics sends the song title and artist to LRCLIB only when you request a search. Results
+              you choose are saved locally.
+            </p>
+          </details>
+          <details>
+            <summary>
+              How do I verify or update the app?
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>
+            </summary>
+            <p>
+              Download updates from this site or
+              <a href="https://github.com/SC136/hello-res/releases">GitHub Releases</a>. Install the new APK
+              over the existing public version to keep your library and settings.
+            </p>
+            <p>Compare the SHA-256 hash of your v0.6.0 download with this value.</p>
+            <code>0a9eb13265943b1d8985db3b7ad1c7368ffe21ff827262fc4d6b257e4445fd08</code>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top" aria-label="Hello Res home"
+        ><img src="brand/symbol.svg" alt="" /><img src="brand/wordmark.svg" alt="Hello Res"
+      /></a>
+      <a href="https://github.com/SC136/hello-res"
+        ><svg class="icon" aria-hidden="true"><use href="icons.svg#github" /></svg> Website source</a
+      >
+      <a href="https://github.com/SC136/hello-res/releases">Releases</a>
+      <a href="#top" class="return" aria-label="Back to top"
+        ><svg class="icon" aria-hidden="true"><use href="icons.svg#up" /></svg
+      ></a>
+    </footer>
+    <dialog aria-labelledby="qr-heading">
+      <form method="dialog">
+        <button aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#close" /></svg>
+        </button>
+      </form>
+      <h3 id="qr-heading">Scan to download</h3>
+      <p>Point your Android camera at this code to get the signed APK from GitHub.</p>
+      <img
+        src="media/download.png"
+        width="244"
+        height="244"
+        alt="QR code for the Hello Res APK"
+        loading="lazy"
+      />
+      <p class="meta">v0.6.0 <span>68.9 MB</span> Android 7.0+</p>
+      <a href="https://github.com/SC136/hello-res/releases/download/v0.6.0/Hello-Res-0.6.0-Android.apk"
+        >Download on this device</a
+      >
+    </dialog>
+  </body>
+</html>
