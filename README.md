@@ -1,8 +1,8 @@
-# Hello Res
+# Hello Res website
 
-[Website](https://hello-res-music.vercel.app/) · [Android releases](https://github.com/SC136/hello-res/releases)
+[Website](https://hello-res-music.vercel.app/) · [App source](https://github.com/SC136/hello-res) · [Android releases](https://github.com/SC136/hello-res/releases)
 
-Hello Res is an offline music player for Android 7.0 and newer. This repository contains the download website and its interactive player preview. The Android app source is maintained separately.
+Hello Res is an offline music player for Android 7.0 and newer. This repository contains the download website and its interactive player preview. The [app repository](https://github.com/SC136/hello-res) hosts the Android and Windows source code and signed Android releases.
 
 ## Install
 
@@ -31,7 +31,7 @@ The preview uses the three bundled instrumentals, Dusk, Slow Tide, and Orbit. Pl
 ## Update the download
 
 1. Verify the APK signature, application ID, minimum Android version and package checksum.
-2. Upload the signed APK to a GitHub release. Keep signing material outside this repository.
+2. Upload the signed APK to a [release in the app repository](https://github.com/SC136/hello-res/releases). Keep signing material outside both repositories.
 3. Update the links, version, size and checksum in `public/index.html`. Regenerate `public/media/download.png` with the same direct asset URL.
 4. Test the QR code, playback, seeking and the downloaded file in a signed-out browser.
 
